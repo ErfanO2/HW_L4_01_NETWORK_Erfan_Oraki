@@ -1,0 +1,22 @@
+=== Interfaces ===
+lo               UNKNOWN        00:00:00:00:00:00 <LOOPBACK,UP,LOWER_UP> 
+enp0s1           UP             86:26:60:ef:ec:5b <BROADCAST,MULTICAST,UP,LOWER_UP> 
+
+=== IP addresses ===
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+enp0s1           UP             192.168.64.6/24 fdb8:a286:3611:6564:d3ff:7088:6e65:9451/64 fdb8:a286:3611:6564:44a5:600a:db7d:39b4/64 fe80::24f3:a39e:8a8c:b280/64 
+
+=== Default gateway ===
+default via 192.168.64.1 dev enp0s1 proto dhcp src 192.168.64.6 metric 100 
+
+=== DNS servers ===
+Global
+         Protocols: -LLMNR -mDNS -DNSOverTLS DNSSEC=no/unsupported
+  resolv.conf mode: stub
+
+Link 2 (enp0s1)
+    Current Scopes: DNS
+         Protocols: +DefaultRoute -LLMNR -mDNS -DNSOverTLS DNSSEC=no/unsupported
+Current DNS Server: 192.168.64.1
+       DNS Servers: 192.168.64.1
+     Default Route: yes

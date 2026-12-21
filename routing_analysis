@@ -1,0 +1,56 @@
+=== Routing table ===
+default via 192.168.64.1 dev enp0s1 proto dhcp src 192.168.64.6 metric 100 
+192.168.64.0/24 dev enp0s1 proto kernel scope link src 192.168.64.6 metric 100 
+local 127.0.0.0/8 dev lo table local proto kernel scope host src 127.0.0.1 
+local 127.0.0.1 dev lo table local proto kernel scope host src 127.0.0.1 
+broadcast 127.255.255.255 dev lo table local proto kernel scope link src 127.0.0.1 
+local 192.168.64.6 dev enp0s1 table local proto kernel scope host src 192.168.64.6 
+broadcast 192.168.64.255 dev enp0s1 table local proto kernel scope link src 192.168.64.6 
+fdb8:a286:3611:6564::/64 dev enp0s1 proto ra metric 100 pref medium
+fe80::/64 dev enp0s1 proto kernel metric 1024 pref medium
+local ::1 dev lo table local proto kernel metric 0 pref medium
+local fdb8:a286:3611:6564:44a5:600a:db7d:39b4 dev enp0s1 table local proto kernel metric 0 pref medium
+local fdb8:a286:3611:6564:9f43:a58a:3dcd:710 dev enp0s1 table local proto kernel metric 0 pref medium
+local fe80::24f3:a39e:8a8c:b280 dev enp0s1 table local proto kernel metric 0 pref medium
+multicast ff00::/8 dev enp0s1 table local proto kernel metric 256 pref medium
+=== traceroute (VM) ===
+traceroute to 8.8.8.8 (8.8.8.8), 30 hops max, 60 byte packets
+ 1  192.168.64.1  0.469 ms  0.381 ms  0.373 ms
+ 2  * * *
+ 3  * * *
+ 4  * * *
+ 5  * * *
+ 6  * * *
+ 7  * * *
+ 8  * * *
+ 9  * * *
+10  * * *
+11  * * *
+12  * * *
+13  * * *
+14  * * *
+15  * * *
+16  * * *
+17  * * *
+18  * * *
+19  * * *
+20  * * *
+21  * * *
+22  * * *
+23  * * *
+24  * * *
+25  * * *
+26  * * *
+27  * * *
+28  * * *
+29  * * *
+30  * * *
+=== mtr (VM) ===
+Start: 2026-12-21T07:55:22-0500
+HOST: Apple                       Loss%   Snt   Last   Avg  Best  Wrst StDev
+  1.|-- 192.168.64.1               0.0%    10    0.6   0.8   0.5   1.8   0.4
+  2.|-- ???                       100.0    10    0.0   0.0   0.0   0.0   0.0
+=== Router ===
+Router دستگاهی در لایه 3 است که شبکه‌های مختلف را به هم وصل می‌کند.
+IP مقصد هر packet را می‌خواند، با جدول مسیریابی (طولانی‌ترین prefix منطبق) next hop را انتخاب می‌کند،
+مقدار TTL را یکی کم می‌کند و packet را ارسال می‌کند.

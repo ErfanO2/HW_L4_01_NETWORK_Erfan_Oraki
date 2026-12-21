@@ -1,0 +1,45 @@
+=== /etc/hosts ===
+127.0.0.1 localhost
+127.0.1.1 Apple
+
+# The following lines are desirable for IPv6 capable hosts
+::1     ip6-localhost ip6-loopback
+fe00::0 ip6-localnet
+ff00::0 ip6-mcastprefix
+ff02::1 ip6-allnodes
+ff02::2 ip6-allrouters
+192.168.1.10 app.local
+192.168.1.11 db.local
+192.168.1.12 cache.local
+=== resolved config ===
+[Resolve]
+DNS=1.1.1.1
+Domains=~.
+=== ping app.local ===
+PING app.local (192.168.1.10) 56(84) bytes of data.
+
+--- app.local ping statistics ---
+3 packets transmitted, 0 received, 100% packet loss, time 2087ms
+
+=== nslookup ===
+Server:		127.0.0.53
+Address:	127.0.0.53#53
+
+Non-authoritative answer:
+Name:	google.com
+Address: 198.18.0.55
+
+=== resolvectl ===
+Global
+         Protocols: -LLMNR -mDNS -DNSOverTLS DNSSEC=no/unsupported
+  resolv.conf mode: stub
+Current DNS Server: 1.1.1.1
+       DNS Servers: 1.1.1.1
+        DNS Domain: ~.
+
+Link 2 (enp0s1)
+    Current Scopes: DNS
+         Protocols: +DefaultRoute -LLMNR -mDNS -DNSOverTLS DNSSEC=no/unsupported
+Current DNS Server: 192.168.64.1
+       DNS Servers: 192.168.64.1
+     Default Route: yes

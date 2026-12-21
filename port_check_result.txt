@@ -1,0 +1,5 @@
+Port check for 192.168.64.6 - Mon Dec 21 07:54:07 AM EST 2026
+--------------------------------
+HTTP (80): OPEN
+SSH (22): OPEN
+MySQL (3306): NOT ACCESSIBLE
